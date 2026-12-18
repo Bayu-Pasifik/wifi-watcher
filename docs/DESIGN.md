@@ -57,8 +57,8 @@ Versi pasti ditentukan oleh `flutter pub add` saat T0.3 (Flutter 3.50.0, Dart 3.
 | Kebutuhan | Pilihan | Catatan |
 |-----------|---------|---------|
 | State management | `flutter_riverpod` | Sudah dicek di Context7. |
-| Tray icon | `tray_manager` (`^0.7.0`) | Memakai API native baru: `TrayIcon.create()`, `Menu.create()`, `MenuItem.createWithLabelAndType`. API lama `trayManager` hanya lewat `legacy.dart`. |
-| Jendela (sembunyikan ke tray) | `window_manager` | API native baru: `WindowManager.instance.getCurrent()`, `window.hide()`, `window.show()`, dan `WindowCloseRequestedEvent` dengan `event.request.cancel()` untuk menahan penutupan. |
+| Tray icon | `tray_manager` (terpasang 0.9.2) | Memakai API native baru: `TrayIcon.create()`, `Menu.create()`, `MenuItem.createWithLabelAndType`. API lama `trayManager` hanya lewat `legacy.dart`. |
+| Jendela (sembunyikan ke tray) | `window_manager` (terpasang 0.7.2) | API native baru: `WindowManager.instance.getCurrent()`, `window.hide()`, `window.show()`, dan `WindowCloseRequestedEvent` dengan `event.request.cancel()` untuk menahan penutupan. |
 | Jalan saat Windows start | `launch_at_startup` | Ada di Context7; API dibaca saat T1.12. |
 | Notifikasi Windows | `local_notifier` | **Belum terverifikasi di Context7** (tidak ditemukan). Dicek lewat source paket saat T1.10; cadangannya `flutter_local_notifications` (Windows). |
 | Penyimpanan data | File JSON di `%APPDATA%` lewat `dart:io` dan `path_provider` | Tanpa SQLite agar tidak menambah dependensi native; data kecil (puluhan perangkat). Bisa diganti nanti di balik `DeviceRepository`. |
