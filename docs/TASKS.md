@@ -9,7 +9,7 @@ Urutan menunjukkan ketergantungan. Setiap task punya kriteria selesai singkat.
 
 ## Fase 1: Scanner
 - [x] T1.1 Deteksi interface aktif, IP lokal, dan subnet. *Selesai bila* subnet terdeteksi benar di jaringan rumah.
-- [ ] T1.2 Ping sweep paralel dengan batas konkurensi, lalu parser `arp -a`. *Selesai bila* hasil cocok dengan daftar admin router.
+- [x] T1.2 Ping sweep paralel dengan batas konkurensi, lalu parser `arp -a`. *Selesai bila* hasil cocok dengan daftar admin router.
 - [ ] T1.3 Resolver nama: reverse DNS, NetBIOS, mDNS, dengan timeout.
 - [ ] T1.4 Database OUI: bundel sebagai asset, loader dengan indeks, fungsi `vendorOf(mac)`.
 - [ ] T1.5 Penyimpanan lokal: tabel perangkat (MAC, label, catatan, dikenal, first_seen, last_seen, last_ip).
