@@ -51,5 +51,16 @@ UI memanggil `BlockDevice(mac)`, yang memeriksa bahwa MAC bukan milik PC ini, me
 - Tata letak padat tapi bernapas; tabel dengan tinggi baris 48px; font sistem (Segoe UI).
 - Keadaan kosong, memuat, dan error dirancang untuk setiap layar (misal "Tidak ada koneksi ke jaringan").
 
-## 7. Keputusan teknis yang dikunci di T0.2
-Paket UI/tray/notifikasi, penyimpanan (JSON ringan atau SQLite), state management, dan cara membaca `arp -a` versus memanggil API Windows (`GetIpNetTable` lewat FFI) jika parsing teks terbukti rapuh karena bahasa Windows.
+## 7. Keputusan teknis (dikunci di T0.2)
+Versi pasti ditentukan oleh `flutter pub add` saat T0.3 (Flutter 3.50.0, Dart 3.14.0).
+
+| Kebutuhan | Pilihan | Catatan |
+|-----------|---------|---------|
+| State management | `flutter_riverpod` | Sudah dicek di Context7. |
+| Tray icon | `tray_manager` (`^0.7.0`) | Memakai API native baru: `TrayIcon.create()`, `Menu.create()`, `MenuItem.createWithLabelAndType`. API lama `trayManager` hanya lewat `legacy.dart`. |
+| Jendela (sembunyikan ke tray) | `window_manager` | API native baru: `WindowManager.instance.getCurrent()`, `window.hide()`, `window.show()`, dan `WindowCloseRequestedEvent` dengan `event.request.cancel()` untuk menahan penutupan. |
+| Jalan saat Windows start | `launch_at_startup` | Ada di Context7; API dibaca saat T1.12. |
+| Notifikasi Windows | `local_notifier` | **Belum terverifikasi di Context7** (tidak ditemukan). Dicek lewat source paket saat T1.10; cadangannya `flutter_local_notifications` (Windows). |
+| Penyimpanan data | File JSON di `%APPDATA%` lewat `dart:io` dan `path_provider` | Tanpa SQLite agar tidak menambah dependensi native; data kecil (puluhan perangkat). Bisa diganti nanti di balik `DeviceRepository`. |
+| Kredensial router (fase 2) | `flutter_secure_storage` | Dicek saat T2.4. |
+| Membaca ARP | `arp -a` lewat `Process.run`, dengan parser yang tidak bergantung bahasa Windows | Cadangan: `GetIpNetTable` lewat FFI bila parsing teks terbukti rapuh. |
