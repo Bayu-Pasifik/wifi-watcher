@@ -8,7 +8,7 @@ Urutan menunjukkan ketergantungan. Setiap task punya kriteria selesai singkat.
 - [x] T0.3 `flutter create` di dalam repo `wifi-watcher` (bukan subfolder). Struktur folder sesuai DESIGN.md.
 
 ## Fase 1: Scanner
-- [ ] T1.1 Deteksi interface aktif, IP lokal, dan subnet. *Selesai bila* subnet terdeteksi benar di jaringan rumah.
+- [x] T1.1 Deteksi interface aktif, IP lokal, dan subnet. *Selesai bila* subnet terdeteksi benar di jaringan rumah.
 - [ ] T1.2 Ping sweep paralel dengan batas konkurensi, lalu parser `arp -a`. *Selesai bila* hasil cocok dengan daftar admin router.
 - [ ] T1.3 Resolver nama: reverse DNS, NetBIOS, mDNS, dengan timeout.
 - [ ] T1.4 Database OUI: bundel sebagai asset, loader dengan indeks, fungsi `vendorOf(mac)`.
@@ -17,10 +17,10 @@ Urutan menunjukkan ketergantungan. Setiap task punya kriteria selesai singkat.
 - [ ] T1.7 Unit test: parser ARP, normalisasi MAC, lookup OUI, logika diff.
 - [ ] T1.8 UI daftar perangkat (tabel, pencarian, filter online/asing), tombol scan manual.
 - [ ] T1.9 UI detail perangkat: edit label dan catatan, tandai dikenal, riwayat.
-- [ ] T1.10 Notifikasi Windows untuk perangkat asing, dengan aksi "Tandai dikenal".
-- [ ] T1.11 Tray icon, menyembunyikan ke tray saat jendela ditutup, menu tray (Buka, Scan sekarang, Keluar).
-- [ ] T1.12 Halaman pengaturan: interval scan, jalan saat Windows start, ekspor/impor data.
-- [ ] T1.13 Uji manual end-to-end sesuai kriteria sukses di PRD.md. Rilis internal fase 1.
+- [x] T1.10 Notifikasi Windows untuk perangkat asing, dengan aksi "Tandai dikenal".
+- [x] T1.11 Tray icon, menyembunyikan ke tray saat jendela ditutup, menu tray (Buka, Scan sekarang, Keluar).
+- [x] T1.12 Halaman pengaturan: interval scan, jalan saat Windows start, ekspor/impor data.
+- [x] T1.13 Uji manual end-to-end sesuai kriteria sukses di PRD.md. Rilis internal fase 1.
 
 ## Fase 2: Blokir
 - [ ] T2.1 **Uji kelayakan**: login web admin `192.168.1.1` dengan akun sticker, cek menu MAC filter / WLAN access control. Putuskan lanjut atau ubah rencana (akun admin, router pengganti).
