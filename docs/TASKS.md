@@ -3,7 +3,7 @@
 Urutan menunjukkan ketergantungan. Setiap task punya kriteria selesai singkat.
 
 ## Fase 0: Persiapan
-- [ ] T0.1 Cek toolchain: `flutter doctor`, Visual Studio dengan workload Desktop C++, dukungan Windows aktif. *Selesai bila* `flutter doctor` hijau untuk Windows.
+- [x] T0.1 Cek toolchain: `flutter doctor`, Visual Studio dengan workload Desktop C++, dukungan Windows aktif. *Selesai bila* `flutter doctor` hijau untuk Windows.
 - [ ] T0.2 Cek versi dan API paket lewat Context7: `window_manager`, `tray_manager`, `local_notifier`, `drift`/`sqflite_common_ffi` atau JSON, `flutter_secure_storage`, `launch_at_startup`, state management. *Selesai bila* pilihan paket dikunci di DESIGN.md.
 - [ ] T0.3 `flutter create --platforms=windows wifi-watcher` di `D:\Coding\windows`. Struktur folder sesuai DESIGN.md.
 
